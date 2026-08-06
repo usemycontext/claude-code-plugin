@@ -48,15 +48,19 @@ With no `.umc`, the folder reads your account's active profile.
 
 ## The tools
 
-The UseMyContext MCP server at `https://mcp.usemycontext.ai/mcp` (Streamable HTTP, OAuth 2.1), with all
-eight tools:
+The UseMyContext MCP server at `https://mcp.usemycontext.ai/mcp` (Streamable HTTP, OAuth 2.1), with the
+full tool surface:
 
 | Tool | What it does |
 |---|---|
 | `profile` | Read your compiled profile |
+| `list_profiles` | List your own profiles (projects), metadata only |
+| `info` | What UseMyContext is and what a connection can and cannot do (static public info) |
+| `account` | Your current plan and storage usage, metadata only |
 | `list_files` | List your uploaded files |
 | `search_files` | Find files by name |
 | `get_file` | Open a file's extracted text |
+| `search` / `fetch` | Thin aliases of `search_files` / `get_file`, added for ChatGPT deep-research compatibility |
 | `ask_docs` | Answer from your documents, with cited passages |
 | `query_table` | Exact counts, sums, and filters over a spreadsheet or CSV |
 | `suggest_update` | Propose a profile update (pending until you approve) |

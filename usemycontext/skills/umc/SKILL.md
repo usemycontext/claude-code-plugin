@@ -51,9 +51,11 @@ There are two supported ways to make a folder read a specific project. Both work
 You sign in to UseMyContext once, with an account-wide grant (the default). A `.umc` marker in a folder
 then selects the project for that folder:
 
-- On every UseMyContext MCP tool call, include the argument `projectId="<the .umc projectId>"`. The tools
-  are `profile`, `list_files`, `search_files`, `get_file`, `ask_docs`, `query_table`, and `suggest_update`
-  (in Claude Code they appear as `mcp__plugin_usemycontext_usemycontext__<tool>`). One tool,
+- On every UseMyContext MCP tool call, include the argument `projectId="<the .umc projectId>"`. The
+  project-scoped tools are `profile`, `list_files`, `search_files`, `search`, `get_file`, `fetch`,
+  `ask_docs`, `query_table`, and `suggest_update` (`search` and `fetch` are thin aliases of
+  `search_files` and `get_file`; in Claude Code they appear as
+  `mcp__plugin_usemycontext_usemycontext__<tool>`). One tool,
   `suggest_update`, can write: it files a pending suggestion that you review and approve in the web app.
   Nothing the AI does ever edits your profile or your files directly, and every access leaves a record in your
   audit trail.

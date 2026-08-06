@@ -57,7 +57,8 @@ The `/umc` skill checks or changes a folder's mapping.
 
 ## Boundary
 
-- Eight MCP tools, all read-only against the user's files.
+- The MCP tools are all read-only against the user's files (`search` and `fetch` are thin
+  aliases of `search_files` and `get_file`, added for ChatGPT deep-research compatibility).
 - One tool, `suggest_update`, can write: it files a pending suggestion that the user reviews and
   approves in the web app. Nothing the AI does ever edits the profile or files directly.
 - Every access leaves a record in the user's audit trail.

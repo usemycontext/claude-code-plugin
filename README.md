@@ -71,8 +71,9 @@ A `/umc` skill checks or changes which profile a folder reads, and a SessionStar
 session at the right project automatically.
 
 Under the hood: the UseMyContext MCP server at `https://mcp.usemycontext.ai/mcp` (Streamable HTTP,
-OAuth 2.1) with eight tools - `profile`, `list_files`, `search_files`, `get_file`, `ask_docs`,
-`query_table`, `suggest_update`, `shared_context` - all read-only against your files. One tool,
+OAuth 2.1) with the tools `profile`, `list_profiles`, `info`, `account`, `list_files`, `search_files`, `get_file`,
+`search`, `fetch` (thin aliases of `search_files`/`get_file` for ChatGPT deep-research compatibility),
+`ask_docs`, `query_table`, `suggest_update`, `shared_context` - all read-only against your files. One tool,
 `suggest_update`, can write: it files a pending suggestion that you review and approve in the web app.
 Nothing the AI does ever edits your profile or your files directly, and every access leaves a record in your
 audit trail.
