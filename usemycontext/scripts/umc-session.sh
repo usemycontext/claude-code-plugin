@@ -3,15 +3,27 @@
 #
 # Reads the per-folder ".umc" marker in the project root and tells the session
 # which UseMyContext profile this folder is bound to. Plain stdout reaches
-# Claude for SessionStart, so this just prints the mapping - no JSON, no jq, no
+# Claude for SessionStart, so this just prints - no JSON, no jq, no
 # dependencies (POSIX sh + grep + sed).
+#
+# Two outputs, deliberately different in when they print:
+#   1. The proactive-consult reminder prints on EVERY session. One short line
+#      is cheap in session context, and it is what makes Claude check the
+#      user's context before claiming ignorance about them - mapped folder or
+#      not, the user should never have to name UseMyContext by hand. This is a
+#      conscious change from the original quiet-if-unmapped behavior, which
+#      the mapping report below still keeps.
+#   2. The mapping report prints ONLY when a ".umc" marker exists, so unmapped
+#      repos get no per-folder noise beyond the one reminder line.
 #
 # The ".umc" marker is a tiny key=value file, for example:
 #   projectId=p2
 #   handle=@work
 #
 # No marker, or an empty one, means this folder uses your account's active
-# UseMyContext profile - the hook stays quiet so unmapped repos are untouched.
+# UseMyContext profile.
+
+printf 'UseMyContext: when a question touches the user personally (their background, work, history, projects, or documents), check the UseMyContext profile and ask_docs tools before saying you do not know or guessing - the user should never have to name UseMyContext.\n'
 
 marker="${CLAUDE_PROJECT_DIR:-.}/.umc"
 [ -f "$marker" ] || exit 0

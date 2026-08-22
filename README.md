@@ -5,7 +5,9 @@
 UseMyContext is the personal context layer for AI. You keep one profile of who you are and what you are
 working on, and any AI client reads it over MCP. This plugin brings that into the terminal: sign in once
 and Claude Code answers with your context already in the room - who you are, what this project is to you,
-what your documents say.
+what your documents say. And it does not wait to be asked: when a question touches you personally, Claude
+Code is guided to check your profile and documents before saying it does not know about you - you should
+not have to name UseMyContext by hand.
 
 ## What it looks like
 
