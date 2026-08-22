@@ -70,7 +70,9 @@ full tool surface:
 
 One tool, `suggest_update`, can write: it files a pending suggestion that you review and approve in the
 web app. Nothing the AI does ever edits your profile or your files directly, and every access leaves a record in
-your audit trail.
+your audit trail. When a conversation is wrapping up having surfaced something new and durable about you,
+Claude Code is guided to offer that save before the context is lost - so the loop closes at both ends: your
+context is read at the start of a session, and what the session taught is offered back at the end.
 
 Also bundled: the `/umc` skill to check, set, or change which UseMyContext profile a folder reads, and a
 SessionStart hook that reads a folder's `.umc` marker so a new session is already pointed at the right

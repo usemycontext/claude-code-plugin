@@ -78,7 +78,9 @@ OAuth 2.1) with the tools `profile`, `list_profiles`, `info`, `account`, `list_f
 `ask_docs`, `query_table`, `suggest_update`, `shared_context` - all read-only against your files. One tool,
 `suggest_update`, can write: it files a pending suggestion that you review and approve in the web app.
 Nothing the AI does ever edits your profile or your files directly, and every access leaves a record in your
-audit trail.
+audit trail. When a conversation is wrapping up having surfaced something new and durable about you, Claude
+Code is guided to offer that save before the context is lost - so the loop closes at both ends: your context
+is read at the start of a session, and what the session taught is offered back at the end.
 
 ## One folder, one context
 
