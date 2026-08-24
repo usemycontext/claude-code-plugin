@@ -32,6 +32,10 @@ projectId=p2
 handle=@work
 ```
 
+A `projectId` may only be letters, digits, `_` and `-`, up to 32 characters, and a `handle` only `@`
+followed by letters, digits and `-`, up to 40. Anything else and the whole marker is ignored, so a
+repository you did not write cannot use one to talk to your assistant.
+
 `projectId` (like `p2`) is what scopes the reads. `handle` is an optional readable label. Find both in the
 UseMyContext web app on the project's page. The `/umc` skill can create or update this file for you.
 
