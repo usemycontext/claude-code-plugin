@@ -13,7 +13,7 @@
 #      not, the user should never have to name UseMyContext by hand. This is a
 #      conscious change from the original quiet-if-unmapped behavior, which
 #      the mapping report below still keeps.
-#   2. The save reminder, the OTHER half of the same loop (USE-564), also
+#   2. The save reminder, the OTHER half of the same loop, also
 #      prints on EVERY session: read the user's context at the start, offer to
 #      save what the session taught at the end. It mirrors the wrap-up trigger
 #      the server advertises in its own suggest_update description, and it
@@ -36,16 +36,16 @@
 printf 'UseMyContext: when a question touches the user personally (their background, work, history, projects, or documents), check the UseMyContext profile and ask_docs tools before saying you do not know or guessing - the user should never have to name UseMyContext.\n'
 printf 'UseMyContext: when a conversation has surfaced something new and durable about the user and is wrapping up (the user says thanks, goodbye, or that is all, or the task completes), offer to save it with the UseMyContext suggest_update tool before the context is lost - it files a PENDING suggestion the user reviews and accepts on their Profile page at usemycontext.ai, and nothing is ever written to their files.\n'
 
-# --- BEGIN shared .umc marker validator (USE-583) ---------------------------
+# --- BEGIN shared .umc marker validator -------------------------------------
 # This block is BYTE-IDENTICAL in all three shell plugin trees:
 #   antigravity-plugin/usemycontext/scripts/umc-session.sh
 #   claude-code-plugin/usemycontext/scripts/umc-session.sh
 #   cursor-plugin/plugins/usemycontext/scripts/umc-session.sh
 # and it enforces the SAME rules as its JS twin, validatedMarker() in
 # opencode-plugin/index.js. The trees ship as separate public repositories and
-# cannot import a shared file, so test/plugin-marker-validation-use583 pins the
-# rules on both sides, drives ONE corpus through both, and fails the moment
-# either spelling drifts.
+# cannot import a shared file, so a shared regression suite pins the rules on
+# both sides, drives ONE corpus through both, and fails the moment either
+# spelling drifts.
 #
 # Why it exists: a ".umc" marker is attacker-controlled the moment you clone
 # somebody else's repository, and our own docs suggest committing one. Its
@@ -126,7 +126,7 @@ umc_marker_load() {
   umc_marker_project_id="$umc_pid"
   umc_marker_handle="$umc_hnd"
 }
-# --- END shared .umc marker validator (USE-583) -----------------------------
+# --- END shared .umc marker validator ---------------------------------------
 
 umc_marker_load "${CLAUDE_PROJECT_DIR:-.}"
 
