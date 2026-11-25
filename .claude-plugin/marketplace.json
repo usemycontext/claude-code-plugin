@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "usemycontext",
-  "description": "The UseMyContext plugin for Claude Code - your context follows you into the terminal.",
+  "description": "The UseMyContext plugin for Claude Code - one context, every AI app, now in your terminal.",
   "owner": {
     "name": "UseMyContext",
     "url": "https://usemycontext.ai"

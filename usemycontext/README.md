@@ -2,7 +2,7 @@
 
 Reference docs for the plugin. Start with the [repo README](../README.md) if you are new.
 
-Your personal context layer for AI, served to Claude Code over MCP. Sign in once and Claude Code can read
+One context, every AI app: your UseMyContext context, served to Claude Code over MCP. Sign in once and Claude Code can read
 your UseMyContext profile, list and open your files, and answer from your documents, all read-only against
 your files and audited. It is proactive by design: when a question touches you personally, Claude Code is
 guided to check your profile and documents before saying it does not know about you - you should not have
@@ -69,12 +69,12 @@ full tool surface:
 | `search` / `fetch` | Thin aliases of `search_files` / `get_file`, added for ChatGPT deep-research compatibility |
 | `ask_docs` | Answer from your documents, with cited passages |
 | `query_table` | Exact counts, sums, and filters over a spreadsheet or CSV |
-| `suggest_update` | Propose a profile update (pending until you approve) |
+| `suggest_update` | Propose a profile update (pending until you approve; setup answers save directly) |
 | `shared_context` | Read contexts others shared with you |
 
-One tool, `suggest_update`, can write: it files a pending suggestion that you review and approve in the
-web app. Nothing the AI does ever edits your profile or your files directly, and every access leaves a record in
-your audit trail. When a conversation is wrapping up having surfaced something new and durable about you,
+One tool, `suggest_update`, can write. Your answers to the first setup questions save straight to your
+profile; everything else waits for your approval in the web app. Nothing the AI does ever touches your
+files, and every access leaves a record in your audit trail. When a conversation is wrapping up having surfaced something new and durable about you,
 Claude Code is guided to offer that save before the context is lost - so the loop closes at both ends: your
 context is read at the start of a session, and what the session taught is offered back at the end.
 
@@ -95,8 +95,8 @@ locally.
 
 - Reads: your profile and the files you uploaded to UseMyContext, scoped to the connected or mapped
   project.
-- Writes: nothing to your files. The one write tool, `suggest_update`, files a pending suggestion that
-  you review and approve in the web app.
+- Writes: nothing to your files. The one write tool, `suggest_update`, saves your answers to the first
+  setup questions straight to your profile; everything else waits for your approval in the web app.
 - Every access leaves a record in your audit trail.
 - You can revoke access at any time, from `/mcp` or from the web app's Connect page.
 - It does not change your Anthropic account, your Claude Code login, your billing, or which model runs.

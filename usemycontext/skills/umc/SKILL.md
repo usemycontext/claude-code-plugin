@@ -1,6 +1,6 @@
 ---
 name: umc
-description: Manage how this folder connects to UseMyContext. Use when the user wants to check which UseMyContext profile the current folder is reading, map this folder to one of their @handle profiles, or change or remove that mapping. Also use to explain how the folder-to-profile mapping works.
+description: Manage how this folder connects to UseMyContext. Use when the user wants to check which UseMyContext profile the current folder is reading, map this folder to one of their projects (each has its own @handle), or change or remove that mapping. Also use to explain how the folder-to-profile mapping works.
 ---
 
 # UseMyContext in Claude Code
@@ -77,9 +77,9 @@ then selects the project for that folder:
   `ask_docs`, `query_table`, and `suggest_update` (`search` and `fetch` are thin aliases of
   `search_files` and `get_file`; in Claude Code they appear as
   `mcp__plugin_usemycontext_usemycontext__<tool>`). One tool,
-  `suggest_update`, can write: it files a pending suggestion that you review and approve in the web app.
-  Nothing the AI does ever edits your profile or your files directly, and every access leaves a record in your
-  audit trail.
+  `suggest_update`, can write. Your answers to the first setup questions save straight to your profile;
+  everything else waits for your approval in the web app. Nothing the AI does ever touches your files,
+  and every access leaves a record in your audit trail.
 - The UseMyContext server verifies the `projectId` is one of your own projects and scopes the read to it.
   If the `projectId` is not yours it refuses; if it is missing it falls back to your active project.
 - The plugin's SessionStart hook reads `.umc` and reminds the session of this rule automatically, so a new
