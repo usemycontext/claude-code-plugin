@@ -2,8 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "usemycontext",
   "displayName": "UseMyContext",
-  "version": "1.0.11",
-  "description": "One context, every AI app, served to Claude Code over MCP. Map each folder to one of your projects (each has its own @handle) so every session in that folder reads the right context.",
+  "version": "1.0.12",
+  "description": "Own your context, for every AI app, served to Claude Code over MCP. Map each folder to one of your projects (each has its own @handle) so every session in that folder reads the right context.",
   "author": {
     "name": "UseMyContext",
     "url": "https://usemycontext.ai"

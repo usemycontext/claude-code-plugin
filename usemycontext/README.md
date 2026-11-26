@@ -2,7 +2,7 @@
 
 Reference docs for the plugin. Start with the [repo README](../README.md) if you are new.
 
-One context, every AI app: your UseMyContext context, served to Claude Code over MCP. Sign in once and Claude Code can read
+Own your context, for every AI app: your UseMyContext context, served to Claude Code over MCP. Sign in once and Claude Code can read
 your UseMyContext profile, list and open your files, and answer from your documents, all read-only against
 your files and audited. It is proactive by design: when a question touches you personally, Claude Code is
 guided to check your profile and documents before saying it does not know about you - you should not have
