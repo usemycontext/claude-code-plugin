@@ -72,6 +72,10 @@ answers from your documents with cited passages, and runs exact counts and sums 
 A `/umc` skill checks or changes which profile a folder reads, and a SessionStart hook points every new
 session at the right project automatically.
 
+Your clouds count too: connect Dropbox, Google Drive, kDrive or Notion at
+[usemycontext.ai](https://usemycontext.ai) and the same tools read the folders, files and pages you
+chose, where they already are, on every plan ([Clouds](https://usemycontext.ai/docs/clouds)).
+
 Under the hood: the UseMyContext MCP server at `https://mcp.usemycontext.ai/mcp` (Streamable HTTP,
 OAuth 2.1) with the tools `profile`, `list_profiles`, `info`, `account`, `list_files`, `search_files`, `get_file`,
 `search`, `fetch` (thin aliases of `search_files`/`get_file` for ChatGPT deep-research compatibility),
@@ -105,8 +109,9 @@ folder reads your account's active profile.
 
 ## What it can and cannot do
 
-- Reads: your profile and the files you uploaded to UseMyContext, scoped to the connected or mapped
-  project.
+- Reads: your profile, the files you uploaded to UseMyContext, and what you chose to connect from your
+  clouds (Dropbox and kDrive folders, Google Drive files, Notion pages), scoped to the connected or
+  mapped project.
 - Writes: nothing to your files. The one write tool, `suggest_update`, saves your answers to the first
   setup questions straight to your profile; everything else waits for your approval in the web app (while your profile is still empty, you can also say yes to it in the chat).
 - Every access leaves a record in your audit trail.
@@ -115,8 +120,9 @@ folder reads your account's active profile.
 
 ## Questions you probably have
 
-**What does the AI actually see?** The profile you wrote and the files you uploaded to UseMyContext,
-scoped to the connected or mapped project. Nothing else.
+**What does the AI actually see?** The profile you wrote, the files you uploaded to UseMyContext, and
+the folders, files and pages you chose from a cloud you connected, scoped to the connected or mapped
+project. Nothing else.
 
 **Can it see my other projects?** The server only ever serves projects you own. With the default
 account-wide sign-in, a folder reads its mapped project (or your active profile), and a request for any

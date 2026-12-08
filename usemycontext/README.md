@@ -93,8 +93,9 @@ locally.
 
 ## What it can and cannot do
 
-- Reads: your profile and the files you uploaded to UseMyContext, scoped to the connected or mapped
-  project.
+- Reads: your profile, the files you uploaded to UseMyContext, and what you chose to connect from your
+  clouds (Dropbox and kDrive folders, Google Drive files, Notion pages), scoped to the connected or
+  mapped project.
 - Writes: nothing to your files. The one write tool, `suggest_update`, saves your answers to the first
   setup questions straight to your profile; everything else waits for your approval in the web app (while your profile is still empty, you can also say yes to it in the chat).
 - Every access leaves a record in your audit trail.
