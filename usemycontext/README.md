@@ -2,7 +2,7 @@
 
 Reference docs for the plugin. Start with the [repo README](../README.md) if you are new.
 
-Own your context, for every AI app: your UseMyContext context, served to Claude Code over MCP. Sign in once and Claude Code can read
+UseMyContext is the AI Context Manager you own, served to Claude Code over MCP. Sign in once and Claude Code can read
 your UseMyContext profile, list and open your files, and answer from your documents, all read-only against
 your files and audited. It is proactive by design: when a question touches you personally, Claude Code is
 guided to check your profile and documents before saying it does not know about you - you should not have
@@ -106,6 +106,7 @@ locally.
 
 - Start here: the [repo README](../README.md)
 - Docs: [usemycontext.ai/docs](https://usemycontext.ai/docs)
+- Building on Cloudflare? See [usemycontext.ai/docs/cloudflare](https://usemycontext.ai/docs/cloudflare/)
 - Web app: [usemycontext.ai](https://usemycontext.ai)
 - MCP endpoint: `https://mcp.usemycontext.ai/mcp`
 - Example folder mapping: [`.umc.example`](./.umc.example)
