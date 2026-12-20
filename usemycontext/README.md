@@ -3,9 +3,9 @@
 Reference docs for the plugin. Start with the [repo README](../README.md) if you are new.
 
 UseMyContext is the AI Context Manager you own, served to Claude Code over MCP. Sign in once and Claude Code can read
-your UseMyContext profile, list and open your files, and answer from your documents, all read-only against
+your UseMyContext context, list and open your files, and answer from your documents, all read-only against
 your files and audited. It is proactive by design: when a question touches you personally, Claude Code is
-guided to check your profile and documents before saying it does not know about you - you should not have
+guided to check your context and documents before saying it does not know about you - you should not have
 to name UseMyContext by hand.
 
 ## Install
@@ -19,7 +19,7 @@ Then run `/mcp`, select `usemycontext`, and complete the browser sign-in (OAuth,
 file). No account yet? Create a free one at [usemycontext.ai](https://usemycontext.ai) first.
 
 **Try it in 30 seconds - no signup.** Sign in as `demo@usemycontext.ai` with code `424242` (fixed - no
-email access needed). A shared, read-only demo account with a full profile, files, and a shared context.
+email access needed). A shared, read-only demo account with a filled-in context, files, and a shared context.
 Docs: [usemycontext.ai/docs](https://usemycontext.ai/docs)
 
 ## The `.umc` file
@@ -39,7 +39,7 @@ repository you did not write cannot use one to talk to your assistant.
 `projectId` (like `p2`) is what scopes the reads. `handle` is an optional readable label. Find both in the
 UseMyContext web app on the project's page. The `/umc` skill can create or update this file for you.
 
-With no `.umc`, the folder reads your account's active profile.
+With no `.umc`, the folder reads your account's active context.
 
 ## The two connection modes
 
@@ -59,8 +59,8 @@ full tool surface:
 
 | Tool | What it does |
 |---|---|
-| `profile` | Read your compiled profile |
-| `list_profiles` | List your own profiles (projects), metadata only |
+| `profile` | Read your compiled context |
+| `list_profiles` | List your own contexts (projects), metadata only |
 | `info` | What UseMyContext is and what a connection can and cannot do (static public info) |
 | `account` | Your current plan and storage usage, metadata only |
 | `list_files` | List your uploaded files |
@@ -69,16 +69,16 @@ full tool surface:
 | `search` / `fetch` | Thin aliases of `search_files` / `get_file`, added for ChatGPT deep-research compatibility |
 | `ask_docs` | Answer from your documents, with cited passages |
 | `query_table` | Exact counts, sums, and filters over a spreadsheet or CSV |
-| `suggest_update` | Propose a profile update (pending until you approve; setup answers save directly) |
+| `suggest_update` | Propose an update to your context (pending until you approve; setup answers save directly) |
 | `shared_context` | Read contexts others shared with you |
 
 One tool, `suggest_update`, can write. Your answers to the first setup questions save straight to your
-profile; everything else waits for your approval in the web app (while your profile is still empty, you can also say yes to it in the chat). Nothing the AI does ever touches your
+context; everything else waits for your approval in the web app (while your context is still empty, you can also say yes to it in the chat). Nothing the AI does ever touches your
 files, and every access leaves a record in your audit trail. When a conversation is wrapping up having surfaced something new and durable about you,
 Claude Code is guided to offer that save before the context is lost - so the loop closes at both ends: your
 context is read at the start of a session, and what the session taught is offered back at the end.
 
-Also bundled: the `/umc` skill to check, set, or change which UseMyContext profile a folder reads, and a
+Also bundled: the `/umc` skill to check, set, or change which UseMyContext context a folder reads, and a
 SessionStart hook that reads a folder's `.umc` marker so a new session is already pointed at the right
 project.
 
@@ -93,11 +93,11 @@ locally.
 
 ## What it can and cannot do
 
-- Reads: your profile, the files you uploaded to UseMyContext, and what you chose to connect from your
+- Reads: your context, the files you uploaded to UseMyContext, and what you chose to connect from your
   clouds (Dropbox and kDrive folders, Google Drive files, Notion pages), scoped to the connected or
   mapped project.
 - Writes: nothing to your files. The one write tool, `suggest_update`, saves your answers to the first
-  setup questions straight to your profile; everything else waits for your approval in the web app (while your profile is still empty, you can also say yes to it in the chat).
+  setup questions straight to your context; everything else waits for your approval in the web app (while your context is still empty, you can also say yes to it in the chat).
 - Every access leaves a record in your audit trail.
 - You can revoke access at any time, from `/mcp` or from the web app's Connect page.
 - It does not change your Anthropic account, your Claude Code login, your billing, or which model runs.
