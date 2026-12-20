@@ -10,7 +10,7 @@
     {
       "name": "usemycontext",
       "source": "./usemycontext",
-      "description": "Read your UseMyContext profile in Claude Code over MCP, and map each folder to the right context.",
+      "description": "Read your UseMyContext context in Claude Code over MCP, and map each folder to the right context.",
       "category": "context",
       "keywords": ["context", "mcp", "memory", "profile", "usemycontext"],
       "author": {
